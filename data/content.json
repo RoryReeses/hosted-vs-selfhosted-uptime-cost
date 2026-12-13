@@ -1,0 +1,155 @@
+{
+  "updated": "2026-12-13",
+  "meta": {
+    "title": "Hosted vs Self-Hosted Uptime Monitoring Cost Guide",
+    "tagline": "Real 2026 TCO calculator: multi-region managed SLA monitors & status pages vs running Uptime Kuma / Prometheus Blackbox on your own VPS",
+    "intro": "Running Uptime Kuma on the same VPS or cluster you monitor creates a single-failure blind spot: when your host or upstream ASN drops, your alert server goes dark with it. Fixing that DIY requires 2-3 independent cloud VMs across regions ($12-$24/mo plus OS patching, TLS renewals, and SMTP/SMS relay upkeep). This benchmark compares verified December 2026 managed UptimeRobot tiers (from 50 free 5-minute monitors up to 60s/30s/15s multi-region verification with false-alert quorum) against production-grade self-hosted stacks.",
+    "owner_repo": "RoryReeses/hosted-vs-selfhosted-uptime-cost",
+    "disclaimer": "Pricing and plan quotas verified directly from official vendor pricing pages and open-source upstream repositories on 2026-12-13. Not affiliated with UptimeRobot or any open-source maintainer."
+  },
+  "sections": [
+    {
+      "title": "Managed Multi-Region Uptime & Status Pages (Zero-Ops TCO)",
+      "icon": "📡",
+      "description": "Turnkey external monitoring with multi-datacenter false-alert verification, custom-domain status pages, and SSL/domain expiration checks—no separate witness VPS required.",
+      "items": [
+        {
+          "name": "UptimeRobot — Free Forever Tier (50 Monitors / 5-Min Interval)",
+          "url": "https://uptimerobot.com/?red=ventur8ceb3d",
+          "what": "$0/mo (no credit card): 50 HTTP/port/ping/keyword monitors at 5-minute intervals, multi-datacenter false-alert recheck, basic public status page, and 5 alert integrations. Best zero-cost external witness alongside a local dashboard.",
+          "tags": [
+            "free-tier",
+            "50-monitors",
+            "multi-region"
+          ]
+        },
+        {
+          "name": "UptimeRobot — Solo, Team & Scale Plans (60s / 30s / 15s SLA + SSL/DNS)",
+          "url": "https://uptimerobot.com/pricing/?red=ventur8ceb3d",
+          "what": "Solo $12/mo billed annually ($13/mo monthly, 10-50 monitors at 60s, SSL & DNS expiry alerts, 3 custom-domain status pages); Team $39/mo annual ($46/mo monthly, 100 monitors at 30s + 20 third-party service monitors, 3 seats, PagerDuty/Webhook); Scale from $79/mo annual (200-500 monitors at 15s). Cheaper than maintaining 3 cross-ASN witness VMs + Pager/SMS relays.",
+          "tags": [
+            "60s-30s-15s",
+            "ssl-expiry",
+            "status-pages"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Self-Hosted Open-Source Uptime & Status Stacks (Run on Separate Witness VPS)",
+      "icon": "🛠️",
+      "description": "Open-source engines when data residency or private VPC probing is mandatory. Deploy on an external cloud provider outside your primary production network.",
+      "items": [
+        {
+          "name": "Uptime Kuma",
+          "url": "https://github.com/louislam/uptime-kuma",
+          "what": "Self-hosted Node.js/Vue monitoring dashboard supporting HTTP(s), TCP, Ping, DNS, Docker containers, and 90+ notification services (Telegram, Discord, Slack, Pushover). Single-node architecture—pair with an external witness for host outages.",
+          "tags": [
+            "self-hosted",
+            "docker",
+            "status-page"
+          ]
+        },
+        {
+          "name": "Gatus",
+          "url": "https://github.com/TwiN/gatus",
+          "what": "Developer-oriented Go health dashboard configured as declarative YAML code: expressive response assertions (status, JSON body path, certificate expiration, DNS RCODE) with minimal RAM footprint (<40 MB).",
+          "tags": [
+            "golang",
+            "gitops",
+            "yaml-config"
+          ]
+        },
+        {
+          "name": "Kener",
+          "url": "https://github.com/rajnandan1/kener",
+          "what": "Modern SvelteKit status-page and incident-management system with cron-driven API probes, partial-degradation timelines, badge embeds, and Markdown incident postmortems.",
+          "tags": [
+            "status-page",
+            "incidents",
+            "sveltekit"
+          ]
+        },
+        {
+          "name": "Checkmate",
+          "url": "https://github.com/bluewave-labs/checkmate",
+          "what": "Open-source server, website, PageSpeed, and Docker infrastructure monitor with real-time hardware agent telemetry (CPU/RAM/disk) alongside external HTTP/SSL checks.",
+          "tags": [
+            "infrastructure",
+            "server-agent",
+            "open-source"
+          ]
+        },
+        {
+          "name": "Prometheus Blackbox Exporter",
+          "url": "https://github.com/prometheus/blackbox_exporter",
+          "what": "Official Prometheus prober for HTTP, HTTPS, DNS, TCP, ICMP, and gRPC endpoints. Ideal when you already run Alertmanager + Grafana across multiple Kubernetes clusters.",
+          "tags": [
+            "prometheus",
+            "icmp-tcp-dns",
+            "kubernetes"
+          ]
+        },
+        {
+          "name": "Tianji",
+          "url": "https://github.com/msgbyte/tianji",
+          "what": "All-in-one open-source workspace combining website analytics, uptime monitor, server status reporter, and public status pages in a single Docker stack.",
+          "tags": [
+            "all-in-one",
+            "uptime",
+            "analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Companion Self-Hosted Monitoring Architecture Map",
+      "icon": "🧭",
+      "description": "Architecture companion mapping probe engines, alert routers, and lightweight status communication layers.",
+      "items": [
+        {
+          "name": "self-hosted-uptime-monitoring-map",
+          "url": "https://github.com/RoryReeses/self-hosted-uptime-monitoring-map",
+          "what": "Component-level architecture map for self-hosted probing, synthetic checks, and incident status communication.",
+          "tags": [
+            "architecture",
+            "observability",
+            "self-hosted"
+          ]
+        }
+      ]
+    }
+  ],
+  "verification_sources": [
+    {
+      "name": "UptimeRobot Pricing",
+      "url": "https://uptimerobot.com/pricing/",
+      "expected_token": "False alert prevention"
+    },
+    {
+      "name": "Uptime Kuma",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "expected_token": "uptime-kuma"
+    },
+    {
+      "name": "Gatus",
+      "url": "https://github.com/TwiN/gatus",
+      "expected_token": "Automated developer-oriented status page"
+    },
+    {
+      "name": "Kener",
+      "url": "https://github.com/rajnandan1/kener",
+      "expected_token": "status page"
+    },
+    {
+      "name": "Checkmate",
+      "url": "https://github.com/bluewave-labs/checkmate",
+      "expected_token": "checkmate"
+    },
+    {
+      "name": "Blackbox Exporter",
+      "url": "https://github.com/prometheus/blackbox_exporter",
+      "expected_token": "blackbox_exporter"
+    }
+  ]
+}
